@@ -1,5 +1,8 @@
 load("//private/msm-google:target_variants.bzl", "get_all_variants")
-load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("//build/kernel/kleaf:kernel.bzl",
+     "ddk_module",
+     "kernel_module_group",
+)
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load(":bt_modules.bzl", "bt_modules")
 
@@ -77,6 +80,14 @@ def define_target_variant_modules(target, variant, modules, config_options = [])
         )
 
         all_modules.append(rule_name)
+
+    kernel_module_group(
+        name = "{}_modules".format(kernel_build),
+        srcs = all_modules,
+        visibility = [
+            "//private/devices/google:__subpackages__",
+        ],
+    )
 
     copy_to_dist_dir(
         name = "{}_bt-kernel_dist".format(kernel_build),
