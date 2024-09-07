@@ -86,6 +86,7 @@ def define_target_variant_modules(target, variant, modules, config_options = [])
         srcs = all_modules,
         visibility = [
             "//private/devices/google:__subpackages__",
+            "//private/google-modules/soc/msm:__pkg__",
         ],
     )
 
